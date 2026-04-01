@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ─── Root / Dark Mode (default) ────────────────────────────────────── */
+:root {
+  --bg-primary:     #0a0e27;
+  --bg-secondary:   #0d1230;
+  --bg-card:        rgba(13, 18, 48, 0.7);
+  --text-primary:   #ffffff;
+  --text-secondary: #B0B0B0;
+  --text-muted:     #666666;
+  --accent-red:     #FF006E;
+  --accent-pink:    #FF10F0;
+  --accent-cyan:    #00FFF5;
+  --accent-purple:  #8B00FF;
+  --border-color:   rgba(255, 0, 110, 0.2);
+  --glass-bg:       rgba(13, 18, 48, 0.6);
+  --glass-border:   rgba(255, 255, 255, 0.08);
+  --sidebar-width:  80px;
+  --sidebar-expanded: 260px;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Light Mode ────────────────────────────────────────────────────── */
+:root.light {
+  --bg-primary:     #F8F9FA;
+  --bg-secondary:   #ECEEF5;
+  --bg-card:        rgba(255, 255, 255, 0.85);
+  --text-primary:   #0a0e27;
+  --text-secondary: #3a3f5c;
+  --text-muted:     #7a7f9a;
+  --accent-red:     #CC0057;
+  --accent-pink:    #CC00C0;
+  --accent-cyan:    #0099B8;
+  --accent-purple:  #6600CC;
+  --border-color:   rgba(204, 0, 87, 0.25);
+  --glass-bg:       rgba(255, 255, 255, 0.75);
+  --glass-border:   rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+}
+
+/* ─── Theme Transition (selective — skip canvas & animations) ──────── */
+*:not(canvas):not(.no-transition) {
+  transition-property: background-color, border-color, color, box-shadow, fill, stroke;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+/* ─── Glassmorphism Utility ─────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ─── Neon Glow Utilities ───────────────────────────────────────────── */
+.glow-red {
+  box-shadow: 0 0 10px var(--accent-red), 0 0 20px rgba(255, 0, 110, 0.3);
+}
+.glow-cyan {
+  box-shadow: 0 0 10px var(--accent-cyan), 0 0 20px rgba(0, 255, 245, 0.3);
+}
+.glow-text-red {
+  text-shadow: 0 0 8px var(--accent-red), 0 0 16px rgba(255, 0, 110, 0.5);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb {
+  background: var(--accent-red);
+  border-radius: 3px;
+}
+
+/* ─── Focus Visible ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
